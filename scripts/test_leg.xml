@@ -1,0 +1,35 @@
+<mujoco model="test_leg">
+  <compiler angle="radian" meshdir="meshes"/>
+  <option gravity="0 0 0" integrator="implicitfast"/>
+  <statistic center="0.12 0 0" extent="0.4"/>
+  <default>
+    <joint damping="0.05" armature="0.01"/>
+    <geom contype="0" conaffinity="0"/>
+    <position kp="5" kv="0.3"/>
+  </default>
+  <asset>
+    <mesh name="coxa" file="coxa.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="femur" file="femur.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="tibia" file="tibia.stl" scale="0.001 0.001 0.001"/>
+  </asset>
+  <worldbody>
+    <light pos="0 0 1" dir="0 0 -1"/>
+    <body name="coxa">
+      <joint name="coxa_j" type="hinge" axis="0 0 1" range="-0.9 0.9"/>
+      <geom type="mesh" mesh="coxa" rgba="0.85 0.35 0.2 1"/>
+      <body name="femur" pos="0.05 0 0">
+        <joint name="femur_j" type="hinge" axis="0 -1 0" range="-1.4 1.4"/>
+        <geom type="mesh" mesh="femur" rgba="0.2 0.5 0.85 1"/>
+        <body name="tibia" pos="0.1 0 0">
+          <joint name="tibia_j" type="hinge" axis="0 -1 0" range="-2.7 0.3"/>
+          <geom type="mesh" mesh="tibia" rgba="0.3 0.75 0.4 1"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="coxa" joint="coxa_j" ctrlrange="-0.9 0.9"/>
+    <position name="femur" joint="femur_j" ctrlrange="-1.4 1.4"/>
+    <position name="tibia" joint="tibia_j" ctrlrange="-2.7 0.3"/>
+  </actuator>
+</mujoco>
